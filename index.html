@@ -2,76 +2,61 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10243a"><meta name="description" content="Registro de reportes de discrepancias aeronáuticas.">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg">
-<title>REPORT QUALITY APP</title>
+<meta name="theme-color" content="#102b46"><meta name="description" content="Quality Report App - Reporte Fotográfico SEMAN">
+<link rel="manifest" href="manifest.json"><title>Quality Report App</title>
 <style>
-:root{--navy:#10243a;--blue:#1b4567;--red:#c92d35;--ink:#1b2935;--muted:#687887;--line:#dce3e9;--bg:#f2f5f8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
-header{background:linear-gradient(130deg,var(--navy),var(--blue));color:white;padding:18px 15px 22px}.brand{display:flex;align-items:center;gap:12px;max-width:920px;margin:auto}.logo{width:60px;height:60px;flex:none}.brand h1{font-size:18px;letter-spacing:.6px;margin:0}.brand p{margin:5px 0 0;color:#d8e2eb;font-size:12px}
-main{max-width:920px;margin:18px auto;padding:0 13px 36px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-button{border:0;border-radius:10px;padding:12px 14px;font-weight:700;font-size:13px;cursor:pointer}.primary{background:var(--red);color:#fff}.secondary{background:var(--navy);color:#fff}.light{background:#e5ebf0;color:var(--navy)}.danger{background:#fff0f0;color:#a5222b}
-.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px #10243a0a}.panel h2{font-size:15px;margin:0 0 14px;color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#465767}
-input,textarea{width:100%;border:1px solid #cbd5de;border-radius:9px;padding:11px 10px;font:14px Arial;background:#fff;color:var(--ink);min-width:0}textarea{min-height:96px;resize:vertical;line-height:1.45}
-.voicebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.voicebar button{padding:9px 12px}.hint{font-size:11px;color:var(--muted)}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:9px;margin-top:10px}.photo-card{position:relative;border:1px solid var(--line);border-radius:10px;padding:6px}.photo-card img{width:100%;height:95px;object-fit:cover;border-radius:6px}.photo-card button{position:absolute;right:8px;top:8px;padding:5px 8px;background:#fff;color:#a5222b}
-.reportlist{display:grid;gap:8px}.reportitem{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);padding:10px;border-radius:10px}.reportitem strong{font-size:13px}.reportitem small{display:block;color:var(--muted);margin-top:3px}.actions{display:flex;gap:6px}.actions button{padding:9px 10px}.status{font-size:12px;color:var(--muted);margin-left:auto;align-self:center}
-footer{text-align:center;color:#7b8995;font-size:11px;padding:14px}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.brand h1{font-size:16px}.toolbar button{flex:1}.reportitem{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions button{flex:1}}
+:root{--navy:#102b46;--red:#c92d35;--green:#07852e;--bg:#f1f4f7;--ink:#1d2b38;--line:#d9e0e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:white;padding:17px 16px;display:flex;align-items:center;gap:13px}
+.logo{width:66px;height:66px;flex:none}h1{font-size:20px;margin:0;letter-spacing:.4px}header p{margin:5px 0 0;color:#dbe5ed;font-size:13px}
+main{max-width:650px;margin:18px auto;padding:0 13px 30px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 3px 12px #10243a0c}
+.photo{width:100%;min-height:155px;max-height:330px;border:2px dashed #cbd5df;border-radius:13px;background:#f7f9fb;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;color:var(--navy);font-size:16px;font-weight:bold;text-align:center}
+.photo img{width:100%;max-height:330px;object-fit:contain;display:block}.placeholder{padding:28px}
+input,textarea{width:100%;font:16px Arial;padding:14px;border:1px solid #cbd5df;border-radius:11px;background:white;color:var(--ink)}
+textarea{min-height:125px;resize:vertical;line-height:1.45;margin-top:13px}
+.fieldlabel{font-size:13px;font-weight:bold;display:block;margin:16px 0 7px}
+button{border:0;border-radius:12px;padding:15px 12px;font-size:15px;font-weight:bold;cursor:pointer}
+.voice{width:100%;background:#e8eef5;color:var(--navy);margin-top:10px}
+.actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}.pdf{background:var(--navy);color:white}.share{background:var(--green);color:white}
+.nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:13px}.nav button{background:#e5ebf0;color:var(--navy);padding:13px 5px;font-size:13px}.nav .new{background:var(--red);color:white}
+.counter{text-align:center;color:#687887;font-size:12px;margin-top:13px}.status{text-align:center;color:#647586;font-size:12px;margin:10px 0 0;min-height:16px}
+@media(min-width:560px){main{margin-top:26px}.card{padding:22px}.photo{min-height:230px}}
 </style></head>
 <body>
-<header><div class="brand">
+<header>
 <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="SEMAN"><path d="M17 40Q50 5 83 40L77 46Q50 24 23 46Z" fill="#aeb8c0"/><path d="M9 52L91 52L73 66L53 62L29 82L33 62L9 59Z" fill="#d52d36"/><path d="M35 69L63 69L54 77L30 77Z" fill="#aeb8c0"/><text x="50" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="white">SEMAN</text></svg>
-<div><h1>REPORT QUALITY APP</h1><p>GERENCIA DE CALIDAD · Reportes de discrepancias aeronáuticas</p></div></div></header>
-<main>
-<div class="toolbar"><button class="primary" id="newBtn">＋ Nuevo reporte</button><button class="secondary" id="saveBtn">Guardar reporte</button><button class="secondary" id="pdfBtn">Generar PDF</button><button class="light" id="shareBtn">Compartir PDF</button><button class="light" id="installBtn" hidden>Instalar app</button><span class="status" id="saveStatus">Listo</span></div>
-<section class="panel"><h2>Identificación del reporte</h2><div class="grid">
-<div class="field"><label>N.º de reporte</label><input id="number" readonly></div><div class="field"><label>Fecha</label><input id="date" type="date"></div>
-<div class="field"><label>Aeronave / Matrícula</label><input id="aircraft" placeholder="Ej. L-100-20 / FAP 397"></div><div class="field"><label>Zona / Estación (STA)</label><input id="zone" placeholder="Ej. Zona 200 / STA 657.0"></div>
-<div class="field"><label>Sistema / Componente</label><input id="system" placeholder="Ej. Fuselaje, motor, ala..."></div><div class="field"><label>Referencia técnica</label><input id="reference" placeholder="AMM / SRM / IPC / Orden técnica"></div>
-<div class="field full"><label>Ubicación específica</label><input id="location" placeholder="Ubicación exacta de la discrepancia"></div></div></section>
-<section class="panel"><h2>Descripción de la discrepancia</h2>
-<div class="field"><label>Hallazgo / condición observada</label><textarea id="finding" placeholder="Describe objetivamente el daño, desgaste, corrosión, fisura u otra condición..."></textarea><div class="voicebar"><button class="light" id="voiceFinding">🎙 Dictar hallazgo</button><span class="hint">Dictado en español si el navegador lo admite</span></div></div>
-<div class="field" style="margin-top:14px"><label>Acción recomendada / evaluación</label><textarea id="action" placeholder="Evaluación o acción propuesta, conforme a la documentación técnica aplicable..."></textarea><div class="voicebar"><button class="light" id="voiceAction">🎙 Dictar acción</button></div></div></section>
-<section class="panel"><h2>Registro fotográfico</h2><div class="field"><label>Agregar una o varias fotografías</label><input id="photosInput" type="file" accept="image/*" capture="environment" multiple></div><div id="photoPreview" class="photos"></div><p class="hint">Las fotografías se incorporarán al PDF junto con su numeración.</p></section>
-<section class="panel"><h2>Responsable / inspección</h2><div class="grid">
-<div class="field"><label>Inspector / Técnico</label><input id="inspector" placeholder="Nombre y grado"></div><div class="field"><label>Área / Especialidad</label><input id="area" placeholder="Control de calidad / Mantenimiento"></div>
-<div class="field full"><label>Observaciones adicionales</label><textarea id="notes" placeholder="Información complementaria (opcional)"></textarea></div></div></section>
-<section class="panel"><h2>Reportes registrados en este dispositivo</h2><div id="reportList" class="reportlist"><span class="hint">Aún no hay reportes guardados.</span></div></section>
-</main><footer>REPORT QUALITY APP · La evaluación y aprobación técnica corresponden al personal autorizado.</footer>
+<div><h1>QUALITY REPORT APP</h1><p>Reporte Fotográfico</p></div></header>
+<main><section class="card">
+<label class="photo" for="photoInput" id="photoBox"><span class="placeholder">📷<br><br>Tomar o seleccionar foto</span></label>
+<input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
+<label class="fieldlabel" for="description">Reporte dictado</label>
+<textarea id="description" placeholder="Dicta o escribe la observación..."></textarea>
+<button class="voice" id="dictate">🎙 Dictar reporte</button>
+<label class="fieldlabel" for="author">Generado por</label><input id="author" type="text" placeholder="Nombre del técnico">
+<div class="actions"><button class="pdf" id="pdfBtn">📄 Generar PDF (3 reportes por hoja A4)</button><button class="share" id="shareBtn">Compartir por WhatsApp</button></div>
+<div class="nav"><button id="prev">‹ Anterior</button><button class="new" id="new">＋ Nuevo</button><button id="next">Siguiente ›</button></div>
+<div class="counter" id="counter">Reporte 1 de 1</div><div class="status" id="status">Los reportes se guardan en este dispositivo.</div>
+</section></main>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script>
-const $=id=>document.getElementById(id),keys=['number','date','aircraft','zone','system','reference','location','finding','action','inspector','area','notes'];
-let photos=[],reports=[],currentId=null,latestPdf=null,installPrompt=null;
-const today=()=>{let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
-function nextNumber(){let n=Number(localStorage.getItem('rqa-seq')||0)+1;localStorage.setItem('rqa-seq',n);return 'RQA-'+String(n).padStart(4,'0')}
-function fresh(){latestPdf=null;keys.forEach(k=>$(k).value='');$('number').value=nextNumber();$('date').value=today();photos=[];currentId=null;renderPhotos();$('photosInput').value='';$('saveStatus').textContent='Nuevo reporte'}
-function data(){let d={};keys.forEach(k=>d[k]=$(k).value.trim());d.photos=photos.slice();d.id=currentId||('rqa-'+Date.now()+'-'+Math.random().toString(36).slice(2));return d}
-function renderPhotos(){$('photoPreview').innerHTML='';photos.forEach((p,i)=>{let card=document.createElement('div');card.className='photo-card';let im=document.createElement('img');im.src=p;im.alt='Fotografía '+(i+1);let b=document.createElement('button');b.type='button';b.textContent='×';b.title='Quitar fotografía';b.onclick=()=>{photos.splice(i,1);renderPhotos();save()};card.append(im,b);$('photoPreview').append(card)})}
-function save(){let d=data();if(!d.aircraft&&!d.finding&&!d.photos.length){$('saveStatus').textContent='Completa aeronave, hallazgo o fotos';return false}latestPdf=null;let i=reports.findIndex(x=>x.id===d.id);if(i>=0)reports[i]=d;else reports.unshift(d);currentId=d.id;try{localStorage.setItem('rqa-reports',JSON.stringify(reports));$('saveStatus').textContent='Guardado en este dispositivo';renderList();return true}catch(e){$('saveStatus').textContent='Almacenamiento lleno: reduce el tamaño o cantidad de fotos';return false}}
-function load(d){keys.forEach(k=>$(k).value=d[k]||'');photos=d.photos||[];currentId=d.id;renderPhotos();$('saveStatus').textContent='Reporte abierto'}
-function renderList(){$('reportList').innerHTML='';if(!reports.length){$('reportList').innerHTML='<span class="hint">Aún no hay reportes guardados.</span>';return}reports.forEach(d=>{let row=document.createElement('div');row.className='reportitem';let info=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=(d.number||'Sin número')+' · '+(d.aircraft||'Sin aeronave');small.textContent=(d.date||'')+' · '+(d.system||'')+' · '+(d.photos||[]).length+' foto(s)';info.append(strong,small);let acts=document.createElement('div');acts.className='actions';let open=document.createElement('button');open.className='light';open.textContent='Abrir';open.onclick=()=>load(d);let del=document.createElement('button');del.className='danger';del.textContent='Eliminar';del.onclick=()=>{if(confirm('¿Eliminar el reporte '+(d.number||'')+' de este dispositivo?')){reports=reports.filter(x=>x.id!==d.id);localStorage.setItem('rqa-reports',JSON.stringify(reports));if(currentId===d.id)fresh();renderList()}};acts.append(open,del);row.append(info,acts);$('reportList').append(row)})}
-async function compressPhoto(file){const raw=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});const img=new Image();img.src=raw;await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});const scale=Math.min(1,1600/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);return canvas.toDataURL('image/jpeg',0.78)}
-$('photosInput').addEventListener('change',async e=>{const files=Array.from(e.target.files||[]);$('saveStatus').textContent='Procesando fotografías…';for(const f of files){if(!f.type.startsWith('image/'))continue;try{photos.push(await compressPhoto(f))}catch(err){console.error(err)}}renderPhotos();save();e.target.value=''});
-function voice(field){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Dictado no disponible. Prueba Chrome y permite el acceso al micrófono.');return}let rec=new SR();rec.lang='es-PE';rec.interimResults=false;rec.onresult=e=>{$(field).value+=($(field).value?' ':'')+e.results[0][0].transcript;save()};rec.onerror=()=>alert('No se pudo dictar. Verifica el permiso del micrófono.');rec.start()}
-$('voiceFinding').onclick=()=>voice('finding');$('voiceAction').onclick=()=>voice('action');$('saveBtn').onclick=()=>{if(save())alert('Reporte guardado en este dispositivo.');};
-keys.forEach(k=>$(k).addEventListener('change',()=>{if(currentId||$('aircraft').value.trim()||$('finding').value.trim()||photos.length)save()}));
-$('newBtn').onclick=()=>{if(currentId||$('aircraft').value.trim()||$('finding').value.trim()||photos.length)save();fresh()};
-function addText(pdf,text,x,y,maxWidth,fontSize=9){pdf.setFontSize(fontSize);let lines=pdf.splitTextToSize(String(text||'—'),maxWidth);pdf.text(lines,x,y);return lines.length*4.4}
-function imageFormat(data){return data.startsWith('data:image/png')?'PNG':'JPEG'}
-async function makePdf(){if(!save())return;if(!window.jspdf){alert('Para generar PDF necesitas conexión a internet.');return}let d=data(),pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),pageH=297,margin=14,y=15;
-const header=()=>{pdf.setFillColor(16,36,58);pdf.rect(0,0,210,34,'F');pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(15);pdf.text('SEMAN',margin,14);pdf.setFontSize(12);pdf.text('REPORTE DE DISCREPANCIAS – GERENCIA DE CALIDAD',105,23,{align:'center'});pdf.setFontSize(8);pdf.text('REPORT QUALITY APP',196,14,{align:'right'});pdf.setTextColor(25,40,55);y=43};
-const page=()=>{pdf.addPage();header()};
-const label=(t,v)=>{if(!v)return;if(y>pageH-24)page();pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(16,36,58);pdf.text(t.toUpperCase(),margin,y);y+=4.5;pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(35,45,55);let h=addText(pdf,v,margin,y,182,9);y+=h+4};
-header();pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.text('N.º '+(d.number||'—'),margin,y);pdf.text('Fecha: '+(d.date||'—'),196,y,{align:'right'});y+=10;
-[['Aeronave / matrícula',d.aircraft],['Zona / estación (STA)',d.zone],['Sistema / componente',d.system],['Referencia técnica',d.reference],['Ubicación específica',d.location],['Hallazgo / condición observada',d.finding],['Acción recomendada / evaluación',d.action],['Inspector / técnico',d.inspector],['Área / especialidad',d.area],['Observaciones',d.notes]].forEach(([t,v])=>label(t,v));
-if(d.photos&&d.photos.length){if(y>250)page();pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.setTextColor(16,36,58);pdf.text('REGISTRO FOTOGRÁFICO',margin,y);y+=8;
-for(let i=0;i<d.photos.length;i++){let src=d.photos[i],img=new Image();img.src=src;await new Promise(res=>{img.onload=res;img.onerror=res});let boxW=83,boxH=57;if(y+boxH+4>pageH-15)page();pdf.setDrawColor(210,218,225);pdf.roundedRect(margin,y,boxW,boxH,2,2);try{let ratio=Math.min((boxW-4)/img.width,(boxH-4)/img.height),w=img.width*ratio,h=img.height*ratio;pdf.addImage(src,imageFormat(src),margin+2+(boxW-4-w)/2,y+2+(boxH-4-h)/2,w,h)}catch(e){}pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text('FOTOGRAFÍA '+(i+1),margin+boxW+7,y+7);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.text(pdf.splitTextToSize(d.location||'Detalle de la discrepancia',95),margin+boxW+7,y+13);y+=boxH+7}}
-pdf.setFontSize(7);pdf.setTextColor(110,120,130);pdf.text('Documento generado con REPORT QUALITY APP. Verificar referencias y aprobaciones conforme a los procedimientos aplicables.',105,290,{align:'center'});latestPdf=new File([pdf.output('blob')],(d.number||'reporte')+'.pdf',{type:'application/pdf'});pdf.save(latestPdf.name);$('saveStatus').textContent='PDF generado'}
-$('pdfBtn').onclick=makePdf;
-$('shareBtn').onclick=async()=>{if(!latestPdf){alert('Primero pulsa Generar PDF.');return}if(navigator.share&&navigator.canShare&&navigator.canShare({files:[latestPdf]})){try{await navigator.share({files:[latestPdf],title:'Reporte de discrepancias'})}catch(e){}}else{alert('Comparte el PDF desde la carpeta de descargas. En Android puedes elegir WhatsApp en el menú Compartir.')}};
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true};
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-try{reports=JSON.parse(localStorage.getItem('rqa-reports')||'[]')}catch(e){reports=[]}renderList();fresh();
+const $=id=>document.getElementById(id),KEY='quality-report-simple-v1';let reports=[],index=0,photo='',lastPdf=null;
+function status(t){$('status').textContent=t}
+function saveCurrent(){if(!reports[index])reports[index]={};reports[index]={...reports[index],photo,description:$('description').value.trim(),author:$('author').value.trim(),date:reports[index].date||new Date().toLocaleDateString('es-PE')};try{localStorage.setItem(KEY,JSON.stringify(reports))}catch(e){status('Almacenamiento lleno. Reduce el tamaño de la fotografía.')}updateCounter()}
+function updateCounter(){$('counter').textContent='Reporte '+(index+1)+' de '+Math.max(reports.length,1)}
+function show(){let r=reports[index]||{};photo=r.photo||'';$('description').value=r.description||'';$('author').value=r.author||'';$('photoBox').innerHTML=photo?'<img alt="Fotografía del reporte" src="'+photo+'">':'<span class="placeholder">📷<br><br>Tomar o seleccionar foto</span>';lastPdf=null;updateCounter()}
+function addReport(){saveCurrent();reports.push({photo:'',description:'',author:'',date:new Date().toLocaleDateString('es-PE')});index=reports.length-1;show();status('Nuevo reporte listo.')}
+function compress(file){return new Promise((resolve,reject)=>{let fr=new FileReader();fr.onload=()=>{let im=new Image();im.onload=()=>{let s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78))};im.onerror=reject;im.src=fr.result};fr.onerror=reject;fr.readAsDataURL(file)})}
+$('photoInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{photo=await compress(f);$('photoBox').innerHTML='<img alt="Fotografía del reporte" src="'+photo+'">';saveCurrent();status('Fotografía agregada.')}catch(err){status('No se pudo cargar la fotografía.')}e.target.value=''};
+$('description').oninput=()=>{saveCurrent();lastPdf=null};$('author').oninput=()=>{saveCurrent();lastPdf=null};
+$('dictate').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){status('Dictado no disponible. Abre la app en Chrome y permite el micrófono.');return}let rec=new SR();rec.lang='es-PE';rec.interimResults=false;rec.onstart=()=>status('Escuchando…');rec.onresult=e=>{$('description').value+=($('description').value?' ':'')+e.results[0][0].transcript;saveCurrent();status('Dictado listo. Puedes corregir el texto con el teclado.');};rec.onerror=()=>status('No se pudo dictar. Revisa el permiso del micrófono.');rec.start()};
+$('new').onclick=addReport;$('prev').onclick=()=>{saveCurrent();if(index>0){index--;show();status('Reporte anterior.')}};$('next').onclick=()=>{saveCurrent();if(index<reports.length-1){index++;show();status('Siguiente reporte.')}};
+$('pdfBtn').onclick=async()=>{saveCurrent();if(!window.jspdf){status('No se pudo cargar el generador PDF. Revisa tu conexión.');return}let list=reports.filter(r=>r.photo||r.description||r.author);if(!list.length){status('Agrega una fotografía o descripción.');return}let pdf=new jspdf.jsPDF({unit:'mm',format:'a4'}),m=12,w=186,h=83,g=7,top=20;
+for(let i=0;i<list.length;i++){if(i&&i%3===0)pdf.addPage();let slot=i%3,y=top+slot*(h+g),r=list[i];if(slot===0){pdf.setFillColor(16,43,70);pdf.rect(0,0,210,13,'F');pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.text('SEMAN  |  QUALITY REPORT APP',m,9);pdf.setTextColor(25,40,55)}
+pdf.setDrawColor(175,185,195);pdf.roundedRect(m,y,w,h,2,2);pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.text('REPORTE '+(i+1),m+5,y+8);
+if(r.photo){try{let im=new Image();im.src=r.photo;await new Promise(res=>{im.onload=res;im.onerror=res});let s=Math.min(78/im.width,60/im.height),iw=im.width*s,ih=im.height*s;pdf.addImage(r.photo,'JPEG',m+5,y+13,iw,ih)}catch(e){}}
+let tx=m+90,tw=w-96;pdf.setFont('helvetica','normal');pdf.setFontSize(10);pdf.setTextColor(25,35,45);pdf.text(pdf.splitTextToSize(r.description||'Sin descripción',tw).slice(0,8),tx,y+19);pdf.setFontSize(8);pdf.setTextColor(70,80,90);pdf.text('Generado por: '+(r.author||'No indicado'),tx,y+68);pdf.text('Fecha: '+(r.date||''),tx,y+76)}
+let pages=pdf.getNumberOfPages();for(let p=1;p<=pages;p++){pdf.setPage(p);pdf.setFontSize(7);pdf.setTextColor(110,120,130);pdf.text('Página '+p+' de '+pages,198,290,{align:'right'})}
+lastPdf=pdf.output('blob');pdf.save('Quality-Report-'+new Date().toISOString().slice(0,10)+'.pdf');status('PDF generado: 3 reportes por hoja A4.')};
+$('shareBtn').onclick=async()=>{if(!lastPdf){status('Primero genera el PDF.');return}let file=new File([lastPdf],'Quality-Report.pdf',{type:'application/pdf'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Quality Report'});status('Selecciona WhatsApp para compartir.')}catch(e){}}else{let u=URL.createObjectURL(lastPdf),a=document.createElement('a');a.href=u;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),10000);status('PDF descargado. Ábrelo y compártelo por WhatsApp.')}};
+try{reports=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){reports=[]}if(!reports.length)reports=[{photo:'',description:'',author:'',date:new Date().toLocaleDateString('es-PE')}];show();
 </script></body></html>
