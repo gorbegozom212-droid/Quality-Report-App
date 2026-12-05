@@ -1,0 +1,15 @@
+{
+  "name": "REPORT QUALITY APP",
+  "short_name": "Quality Report",
+  "description": "Registro de reportes de discrepancias aeronáuticas",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f5f8",
+  "theme_color": "#10243a",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
