@@ -1,4 +1,4 @@
-# REPORT QUALITY APP
+# QUALITY REPORT APP
 
 Aplicación web móvil para registrar discrepancias aeronáuticas y generar reportes en PDF.
 
@@ -8,7 +8,8 @@ Aplicación web móvil para registrar discrepancias aeronáuticas y generar repo
 - Dictado por voz en español cuando el navegador lo soporta.
 - Adjuntar varias fotografías e incorporarlas al PDF.
 - Guardado local de reportes en el navegador del dispositivo.
-- Apertura de reportes guardados y generación de PDF.
+- Apertura, edición y eliminación de reportes guardados.
+- Generación de PDF con identificación SEMAN SAC, fotografías y paginación.
 - Interfaz adaptable a teléfonos y opción de instalación como aplicación web (PWA).
 
 ## Publicar en Cloudflare Workers
@@ -21,6 +22,11 @@ Este repositorio ya incluye `wrangler.jsonc`, `src/index.js` y los archivos web 
 5. Confirma el despliegue. Wrangler leerá `wrangler.jsonc` y publicará los archivos de `public/` como assets del Worker.
 
 El nombre configurado del Worker es `quality-report-app`. La dirección pública final la asigna Cloudflare según el subdominio de la cuenta.
+
+## Instalación en Android
+1. Abre la dirección pública de la aplicación en Chrome para Android.
+2. Abre el menú de Chrome y selecciona **Instalar aplicación** o **Añadir a pantalla de inicio**.
+3. Confirma. Se creará un acceso de aplicación en el teléfono.
 
 ## Limitaciones de esta versión
 - Los reportes y fotografías se guardan localmente en el navegador/dispositivo; no se sincronizan entre teléfonos o usuarios ni existe todavía una base de datos central.
