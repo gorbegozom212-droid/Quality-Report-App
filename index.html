@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10243a"><title>REPORT QUALITY APP</title>
+<meta name="theme-color" content="#10243a"><meta name="description" content="Registro y generación de reportes de discrepancias aeronáuticas."><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg"><title>REPORT QUALITY APP</title>
 <style>
 :root{--navy:#10243a;--navy2:#183b59;--red:#c92d35;--ink:#1b2935;--muted:#687887;--line:#dce3e9;--bg:#f2f5f8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
@@ -32,7 +32,7 @@ footer{text-align:center;color:#7b8995;font-size:11px;padding:14px}
 </svg>
 <div><h1>REPORT QUALITY APP</h1><p>Registro de reportes de discrepancias aeronáuticas</p></div></div></header>
 <main class="noprint">
-<div class="toolbar"><button class="primary" id="newBtn">＋ Nuevo reporte</button><button class="secondary" id="pdfBtn">Generar PDF</button><button class="light" id="shareBtn">Compartir</button><span class="status" id="saveStatus">Guardado local</span></div>
+<div class="toolbar"><button class="primary" id="newBtn">＋ Nuevo reporte</button><button class="secondary" id="pdfBtn">Generar PDF</button><button class="light" id="shareBtn">Compartir</button><button class="light" id="installBtn" hidden>Instalar app</button><span class="status" id="saveStatus">Guardado local</span></div>
 <section class="panel">
 <h2>Identificación del reporte</h2>
 <div class="grid">
@@ -59,7 +59,7 @@ footer{text-align:center;color:#7b8995;font-size:11px;padding:14px}
 <div id="printArea" class="hidden"></div><footer class="noprint">REPORT QUALITY APP · Herramienta de registro. La evaluación y aprobación técnica corresponden al personal autorizado.</footer>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);\nlet installPrompt=null;\nwindow.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});\n$('installBtn').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true};\nif('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 const keys=['number','date','aircraft','zone','system','reference','location','finding','action','inspector','area','notes'];
 let photos=[],reports=[],currentId=null;
 const today=()=>new Date().toISOString().slice(0,10);
