@@ -5,7 +5,9 @@ Aplicación web móvil para registrar discrepancias aeronáuticas y generar repo
 ## Funciones incluidas
 - Registro de aeronave/matrícula, fecha, zona/STA, sistema, referencia técnica y ubicación.
 - Descripción del hallazgo y acción recomendada/evaluación.
-- Dictado por voz en español cuando el navegador lo soporta.
+- Dictado por voz del hallazgo y del reporte en español cuando el navegador lo soporta.
+- Navegación entre reportes con flechas anterior/siguiente.
+- Compartir el PDF desde Android; el menú del teléfono permite elegir WhatsApp cuando está instalado.
 - Adjuntar varias fotografías e incorporarlas al PDF.
 - Guardado local de reportes en el navegador del dispositivo.
 - Apertura, edición y eliminación de reportes guardados.
