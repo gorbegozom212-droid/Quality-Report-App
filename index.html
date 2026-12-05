@@ -2,94 +2,75 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10243a"><meta name="description" content="Registro y generación de reportes de discrepancias aeronáuticas."><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg"><title>REPORT QUALITY APP</title>
+<meta name="theme-color" content="#10243a"><meta name="description" content="Registro de reportes de discrepancias aeronáuticas.">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg">
+<title>REPORT QUALITY APP</title>
 <style>
-:root{--navy:#10243a;--navy2:#183b59;--red:#c92d35;--ink:#1b2935;--muted:#687887;--line:#dce3e9;--bg:#f2f5f8}
+:root{--navy:#10243a;--blue:#1b4567;--red:#c92d35;--ink:#1b2935;--muted:#687887;--line:#dce3e9;--bg:#f2f5f8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
-header{background:linear-gradient(130deg,var(--navy),var(--navy2));color:white;padding:20px 16px 24px}
-.brand{display:flex;align-items:center;gap:12px;max-width:900px;margin:auto}.logo{width:58px;height:58px;flex:none}.brand h1{font-size:19px;letter-spacing:.7px;margin:0}.brand p{margin:5px 0 0;color:#d8e2eb;font-size:12px}
-main{max-width:900px;margin:18px auto;padding:0 13px 36px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-button,.filebtn{border:0;border-radius:10px;padding:12px 14px;font-weight:700;font-size:13px;cursor:pointer}.primary{background:var(--red);color:#fff}.secondary{background:var(--navy);color:#fff}.light{background:#e5ebf0;color:var(--navy)}.danger{background:#fff0f0;color:#a5222b}
+header{background:linear-gradient(130deg,var(--navy),var(--blue));color:white;padding:18px 15px 22px}.brand{display:flex;align-items:center;gap:12px;max-width:920px;margin:auto}.logo{width:60px;height:60px;flex:none}.brand h1{font-size:18px;letter-spacing:.6px;margin:0}.brand p{margin:5px 0 0;color:#d8e2eb;font-size:12px}
+main{max-width:920px;margin:18px auto;padding:0 13px 36px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button{border:0;border-radius:10px;padding:12px 14px;font-weight:700;font-size:13px;cursor:pointer}.primary{background:var(--red);color:#fff}.secondary{background:var(--navy);color:#fff}.light{background:#e5ebf0;color:var(--navy)}.danger{background:#fff0f0;color:#a5222b}
 .panel{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px #10243a0a}.panel h2{font-size:15px;margin:0 0 14px;color:var(--navy)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#465767}
-input,select,textarea{width:100%;border:1px solid #cbd5de;border-radius:9px;padding:11px 10px;font:14px Arial;background:#fff;color:var(--ink);min-width:0}textarea{min-height:100px;resize:vertical;line-height:1.45}
+input,textarea{width:100%;border:1px solid #cbd5de;border-radius:9px;padding:11px 10px;font:14px Arial;background:#fff;color:var(--ink);min-width:0}textarea{min-height:96px;resize:vertical;line-height:1.45}
 .voicebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.voicebar button{padding:9px 12px}.hint{font-size:11px;color:var(--muted)}
-.photos{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.photo{width:94px;height:94px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
-.reportlist{display:grid;gap:8px}.reportitem{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);padding:10px;border-radius:10px}.reportitem strong{font-size:13px}.reportitem small{display:block;color:var(--muted);margin-top:3px}
-.status{font-size:12px;color:var(--muted);margin-left:auto}.hidden{display:none!important}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:9px;margin-top:10px}.photo-card{position:relative;border:1px solid var(--line);border-radius:10px;padding:6px}.photo-card img{width:100%;height:95px;object-fit:cover;border-radius:6px}.photo-card button{position:absolute;right:8px;top:8px;padding:5px 8px;background:#fff;color:#a5222b}
+.reportlist{display:grid;gap:8px}.reportitem{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);padding:10px;border-radius:10px}.reportitem strong{font-size:13px}.reportitem small{display:block;color:var(--muted);margin-top:3px}.actions{display:flex;gap:6px}.actions button{padding:9px 10px}.status{font-size:12px;color:var(--muted);margin-left:auto;align-self:center}
 footer{text-align:center;color:#7b8995;font-size:11px;padding:14px}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.brand h1{font-size:17px}header{padding-top:16px}.toolbar button{flex:1}}
-@media print{body{background:#fff}.noprint,header,main{display:none!important}#printArea{display:block!important}}
-</style>
-</head>
+@media(max-width:560px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.brand h1{font-size:16px}.toolbar button{flex:1}.reportitem{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions button{flex:1}}
+</style></head>
 <body>
-<header class="noprint"><div class="brand">
-<svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Emblema SEMAN">
-<path d="M17 40 Q50 5 83 40 L77 46 Q50 24 23 46Z" fill="#aeb8c0"/>
-<path d="M9 52 L91 52 L73 66 L53 62 L29 82 L33 62 L9 59Z" fill="#d52d36"/>
-<path d="M35 69 L63 69 L54 77 L30 77Z" fill="#aeb8c0"/>
-<text x="50" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="white">SEMAN</text>
-</svg>
-<div><h1>REPORT QUALITY APP</h1><p>Registro de reportes de discrepancias aeronáuticas</p></div></div></header>
-<main class="noprint">
-<div class="toolbar"><button class="primary" id="newBtn">＋ Nuevo reporte</button><button class="secondary" id="pdfBtn">Generar PDF</button><button class="light" id="shareBtn">Compartir</button><button class="light" id="installBtn" hidden>Instalar app</button><span class="status" id="saveStatus">Guardado local</span></div>
-<section class="panel">
-<h2>Identificación del reporte</h2>
-<div class="grid">
-<div class="field"><label>N.º de reporte</label><input id="number" readonly></div>
-<div class="field"><label>Fecha</label><input id="date" type="date"></div>
-<div class="field"><label>Aeronave / Matrícula</label><input id="aircraft" placeholder="Ej. L-100-20 / FAP 397"></div>
-<div class="field"><label>Zona / Estación (STA)</label><input id="zone" placeholder="Ej. Zona 200 / STA 657.0"></div>
-<div class="field"><label>Sistema / Componente</label><input id="system" placeholder="Ej. Fuselaje, motor, ala..."></div>
-<div class="field"><label>Referencia técnica</label><input id="reference" placeholder="AMM / SRM / IPC / Orden técnica"></div>
-<div class="field full"><label>Ubicación específica</label><input id="location" placeholder="Describe la ubicación exacta de la discrepancia"></div>
-</div></section>
+<header><div class="brand">
+<svg class="logo" viewBox="0 0 100 100" role="img" aria-label="SEMAN"><path d="M17 40Q50 5 83 40L77 46Q50 24 23 46Z" fill="#aeb8c0"/><path d="M9 52L91 52L73 66L53 62L29 82L33 62L9 59Z" fill="#d52d36"/><path d="M35 69L63 69L54 77L30 77Z" fill="#aeb8c0"/><text x="50" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="white">SEMAN</text></svg>
+<div><h1>REPORT QUALITY APP</h1><p>GERENCIA DE CALIDAD · Reportes de discrepancias aeronáuticas</p></div></div></header>
+<main>
+<div class="toolbar"><button class="primary" id="newBtn">＋ Nuevo reporte</button><button class="secondary" id="pdfBtn">Generar PDF</button><button class="light" id="shareBtn">Compartir PDF</button><button class="light" id="installBtn" hidden>Instalar app</button><span class="status" id="saveStatus">Listo</span></div>
+<section class="panel"><h2>Identificación del reporte</h2><div class="grid">
+<div class="field"><label>N.º de reporte</label><input id="number" readonly></div><div class="field"><label>Fecha</label><input id="date" type="date"></div>
+<div class="field"><label>Aeronave / Matrícula</label><input id="aircraft" placeholder="Ej. L-100-20 / FAP 397"></div><div class="field"><label>Zona / Estación (STA)</label><input id="zone" placeholder="Ej. Zona 200 / STA 657.0"></div>
+<div class="field"><label>Sistema / Componente</label><input id="system" placeholder="Ej. Fuselaje, motor, ala..."></div><div class="field"><label>Referencia técnica</label><input id="reference" placeholder="AMM / SRM / IPC / Orden técnica"></div>
+<div class="field full"><label>Ubicación específica</label><input id="location" placeholder="Ubicación exacta de la discrepancia"></div></div></section>
 <section class="panel"><h2>Descripción de la discrepancia</h2>
-<div class="field"><label>Hallazgo / condición observada</label><textarea id="finding" placeholder="Describe objetivamente el daño, desgaste, corrosión, fisura u otra condición..."></textarea>
-<div class="voicebar"><button class="light" id="voiceFinding">🎙 Dictar hallazgo</button><span class="hint">Dictado en español (según compatibilidad del navegador)</span></div></div>
-<div class="field" style="margin-top:14px"><label>Acción recomendada / evaluación</label><textarea id="action" placeholder="Indica la evaluación o acción propuesta, sin sustituir la aprobación técnica correspondiente..."></textarea>
-<div class="voicebar"><button class="light" id="voiceAction">🎙 Dictar acción</button></div></div></section>
-<section class="panel"><h2>Registro fotográfico</h2>
-<div class="field"><label>Agregar una o varias fotografías</label><input id="photosInput" type="file" accept="image/*" capture="environment" multiple></div>
-<div id="photoPreview" class="photos"></div><p class="hint">Las fotografías se incorporarán al PDF del reporte.</p></section>
-<section class="panel"><h2>Responsable / inspección</h2>
-<div class="grid"><div class="field"><label>Inspector / Técnico</label><input id="inspector" placeholder="Nombre y grado"></div><div class="field"><label>Área / Especialidad</label><input id="area" placeholder="Control de calidad / Mantenimiento"></div><div class="field full"><label>Observaciones adicionales</label><textarea id="notes" placeholder="Información complementaria (opcional)"></textarea></div></div></section>
-<section class="panel"><h2>Reportes registrados</h2><div id="reportList" class="reportlist"><span class="hint">Aún no hay reportes guardados.</span></div></section>
-</main>
-<div id="printArea" class="hidden"></div><footer class="noprint">REPORT QUALITY APP · Herramienta de registro. La evaluación y aprobación técnica corresponden al personal autorizado.</footer>
+<div class="field"><label>Hallazgo / condición observada</label><textarea id="finding" placeholder="Describe objetivamente el daño, desgaste, corrosión, fisura u otra condición..."></textarea><div class="voicebar"><button class="light" id="voiceFinding">🎙 Dictar hallazgo</button><span class="hint">Dictado en español si el navegador lo admite</span></div></div>
+<div class="field" style="margin-top:14px"><label>Acción recomendada / evaluación</label><textarea id="action" placeholder="Evaluación o acción propuesta, conforme a la documentación técnica aplicable..."></textarea><div class="voicebar"><button class="light" id="voiceAction">🎙 Dictar acción</button></div></div></section>
+<section class="panel"><h2>Registro fotográfico</h2><div class="field"><label>Agregar una o varias fotografías</label><input id="photosInput" type="file" accept="image/*" capture="environment" multiple></div><div id="photoPreview" class="photos"></div><p class="hint">Las fotografías se incorporarán al PDF junto con su numeración.</p></section>
+<section class="panel"><h2>Responsable / inspección</h2><div class="grid">
+<div class="field"><label>Inspector / Técnico</label><input id="inspector" placeholder="Nombre y grado"></div><div class="field"><label>Área / Especialidad</label><input id="area" placeholder="Control de calidad / Mantenimiento"></div>
+<div class="field full"><label>Observaciones adicionales</label><textarea id="notes" placeholder="Información complementaria (opcional)"></textarea></div></div></section>
+<section class="panel"><h2>Reportes registrados en este dispositivo</h2><div id="reportList" class="reportlist"><span class="hint">Aún no hay reportes guardados.</span></div></section>
+</main><footer>REPORT QUALITY APP · La evaluación y aprobación técnica corresponden al personal autorizado.</footer>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-let installPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});
-$('installBtn').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true};
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-const keys=['number','date','aircraft','zone','system','reference','location','finding','action','inspector','area','notes'];
-let photos=[],reports=[],currentId=null;
-const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const $=id=>document.getElementById(id),keys=['number','date','aircraft','zone','system','reference','location','finding','action','inspector','area','notes'];
+let photos=[],reports=[],currentId=null,latestPdf=null,installPrompt=null;
+const today=()=>{let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
 function nextNumber(){let n=Number(localStorage.getItem('rqa-seq')||0)+1;localStorage.setItem('rqa-seq',n);return 'RQA-'+String(n).padStart(4,'0')}
-function clearForm(){keys.forEach(k=>$(k).value='');$('number').value=nextNumber();$('date').value=today();photos=[];$('photoPreview').innerHTML='';currentId=null;$('saveStatus').textContent='Nuevo reporte'}
-function getData(){let d={};keys.forEach(k=>d[k]=$(k).value.trim());d.photos=photos.slice();d.id=currentId||crypto.randomUUID();return d}
-function setData(d){keys.forEach(k=>$(k).value=d[k]||'');photos=d.photos||[];currentId=d.id;renderPhotos()}
-function renderPhotos(){$('photoPreview').innerHTML='';photos.forEach((p,i)=>{let im=document.createElement('img');im.className='photo';im.src=p;im.alt='Foto '+(i+1);$('photoPreview').append(im)})}
-function save(){let d=getData();if(!d.aircraft&&!d.finding){$('saveStatus').textContent='Completa al menos aeronave o hallazgo';return}let i=reports.findIndex(x=>x.id===d.id);if(i>=0)reports[i]=d;else reports.unshift(d);currentId=d.id;localStorage.setItem('rqa-reports',JSON.stringify(reports));$('saveStatus').textContent='Guardado en este dispositivo';renderList()}
-function renderList(){$('reportList').innerHTML='';if(!reports.length){$('reportList').innerHTML='<span class="hint">Aún no hay reportes guardados.</span>';return}reports.forEach(d=>{let row=document.createElement('div');row.className='reportitem';let info=document.createElement('div');info.innerHTML='<strong></strong><small></small>';info.querySelector('strong').textContent=d.number+' · '+(d.aircraft||'Sin aeronave');info.querySelector('small').textContent=(d.date||'')+' · '+(d.system||'');let actions=document.createElement('div');let b=document.createElement('button');b.className='light';b.textContent='Abrir';b.onclick=()=>setData(d);actions.append(b);row.append(info,actions);$('reportList').append(row)})}
-$('photosInput').addEventListener('change',async e=>{for(const f of e.target.files){if(!f.type.startsWith('image/'))continue;let data=await new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)});photos.push(data)}renderPhotos();e.target.value='';save()});
-function voice(field){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('El dictado por voz no está disponible en este navegador. Prueba Chrome y permite el acceso al micrófono.');return}let rec=new SR();rec.lang='es-PE';rec.interimResults=false;rec.onresult=e=>{$(field).value+=($(field).value?' ':'')+e.results[0][0].transcript;save()};rec.onerror=()=>alert('No se pudo realizar el dictado. Verifica el permiso del micrófono.');rec.start()}
+function fresh(){keys.forEach(k=>$(k).value='');$('number').value=nextNumber();$('date').value=today();photos=[];currentId=null;renderPhotos();$('photosInput').value='';$('saveStatus').textContent='Nuevo reporte'}
+function data(){let d={};keys.forEach(k=>d[k]=$(k).value.trim());d.photos=photos.slice();d.id=currentId||('rqa-'+Date.now()+'-'+Math.random().toString(36).slice(2));return d}
+function renderPhotos(){$('photoPreview').innerHTML='';photos.forEach((p,i)=>{let card=document.createElement('div');card.className='photo-card';let im=document.createElement('img');im.src=p;im.alt='Fotografía '+(i+1);let b=document.createElement('button');b.type='button';b.textContent='×';b.title='Quitar fotografía';b.onclick=()=>{photos.splice(i,1);renderPhotos();save()};card.append(im,b);$('photoPreview').append(card)})}
+function save(){let d=data();if(!d.aircraft&&!d.finding&&!d.photos.length){$('saveStatus').textContent='Completa aeronave, hallazgo o fotos';return false}let i=reports.findIndex(x=>x.id===d.id);if(i>=0)reports[i]=d;else reports.unshift(d);currentId=d.id;try{localStorage.setItem('rqa-reports',JSON.stringify(reports));$('saveStatus').textContent='Guardado en este dispositivo';renderList();return true}catch(e){$('saveStatus').textContent='Almacenamiento lleno: reduce el tamaño o cantidad de fotos';return false}}
+function load(d){keys.forEach(k=>$(k).value=d[k]||'');photos=d.photos||[];currentId=d.id;renderPhotos();$('saveStatus').textContent='Reporte abierto'}
+function renderList(){$('reportList').innerHTML='';if(!reports.length){$('reportList').innerHTML='<span class="hint">Aún no hay reportes guardados.</span>';return}reports.forEach(d=>{let row=document.createElement('div');row.className='reportitem';let info=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=(d.number||'Sin número')+' · '+(d.aircraft||'Sin aeronave');small.textContent=(d.date||'')+' · '+(d.system||'')+' · '+(d.photos||[]).length+' foto(s)';info.append(strong,small);let acts=document.createElement('div');acts.className='actions';let open=document.createElement('button');open.className='light';open.textContent='Abrir';open.onclick=()=>load(d);let del=document.createElement('button');del.className='danger';del.textContent='Eliminar';del.onclick=()=>{if(confirm('¿Eliminar el reporte '+(d.number||'')+' de este dispositivo?')){reports=reports.filter(x=>x.id!==d.id);localStorage.setItem('rqa-reports',JSON.stringify(reports));if(currentId===d.id)fresh();renderList()}};acts.append(open,del);row.append(info,acts);$('reportList').append(row)})}
+$('photosInput').addEventListener('change',async e=>{for(const f of e.target.files){if(!f.type.startsWith('image/'))continue;let src=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)});photos.push(src)}renderPhotos();save();e.target.value=''});
+function voice(field){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Dictado no disponible. Prueba Chrome y permite el acceso al micrófono.');return}let rec=new SR();rec.lang='es-PE';rec.interimResults=false;rec.onresult=e=>{$(field).value+=($(field).value?' ':'')+e.results[0][0].transcript;save()};rec.onerror=()=>alert('No se pudo dictar. Verifica el permiso del micrófono.');rec.start()}
 $('voiceFinding').onclick=()=>voice('finding');$('voiceAction').onclick=()=>voice('action');
-$('newBtn').onclick=()=>{save();clearForm()};keys.forEach(k=>{
-  $(k).addEventListener('change',()=>{if(currentId)save();else if($('aircraft').value.trim()||$('finding').value.trim())save()});
-  $(k).addEventListener('input',()=>{if(currentId)save();else if($('aircraft').value.trim()||$('finding').value.trim())save()});
-});
-function logoSvg(){return '<svg width="92" height="72" viewBox="0 0 100 100"><path d="M17 40 Q50 5 83 40 L77 46 Q50 24 23 46Z" fill="#aeb8c0"/><path d="M9 52 L91 52 L73 66 L53 62 L29 82 L33 62 L9 59Z" fill="#c92d35"/><text x="50" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="#10243a">SEMAN PERU SAC</text></svg>'}
-async function makePdf(){save();if(!window.jspdf){alert('Para generar el PDF necesitas conexión a internet.');return}let d=getData(),{jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4'});let y=16;
-pdf.setFillColor(16,36,58);pdf.rect(0,0,210,31,'F');pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(17);pdf.text('REPORT QUALITY APP',105,13,{align:'center'});pdf.setFontSize(9);pdf.text('REPORTE DE DISCREPANCIA AERONAUTICA',105,22,{align:'center'});y=42;
-pdf.setTextColor(25,40,55);pdf.setFontSize(10);pdf.setFont('helvetica','bold');pdf.text('N.º '+(d.number||'—'),14,y);pdf.text('Fecha: '+(d.date||'—'),140,y);y+=9;
-const sections=[['AERONAVE / MATRÍCULA',d.aircraft],['ZONA / ESTACIÓN (STA)',d.zone],['SISTEMA / COMPONENTE',d.system],['REFERENCIA TÉCNICA',d.reference],['UBICACIÓN ESPECÍFICA',d.location],['HALLAZGO / CONDICIÓN OBSERVADA',d.finding],['ACCIÓN RECOMENDADA / EVALUACIÓN',d.action],['INSPECTOR / TÉCNICO',d.inspector],['ÁREA / ESPECIALIDAD',d.area],['OBSERVACIONES',d.notes]];
-for(const [title,val] of sections){if(!val)continue;pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.setTextColor(16,36,58);pdf.text(title,14,y);y+=5;pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(35,45,55);let lines=pdf.splitTextToSize(val,180);if(y+lines.length*4.5>275){pdf.addPage();y=18}pdf.text(lines,14,y);y+=lines.length*4.5+5}
-if(photos.length){if(y>235){pdf.addPage();y=18}pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.text('REGISTRO FOTOGRÁFICO',14,y);y+=7;for(let i=0;i<photos.length;i++){let im=new Image();im.src=photos[i];await new Promise(r=>im.onload=r);let w=85,h=w*im.height/im.width;if(y+h>278){pdf.addPage();y=18}pdf.addImage(photos[i],'JPEG',14,y,w,Math.min(h,100));pdf.setFontSize(8);pdf.text('Fotografía '+(i+1),14,y+Math.min(h,100)+4);y+=Math.min(h,100)+12}}
-pdf.setFontSize(7);pdf.setTextColor(110,120,130);pdf.text('Documento generado con REPORT QUALITY APP. Verificar referencias y aprobaciones conforme a los procedimientos aplicables.',105,290,{align:'center'});let blob=pdf.output('blob');let file=new File([blob],(d.number||'reporte')+'.pdf',{type:'application/pdf'});pdf.save(file.name);window.latestPdf=file}
+keys.forEach(k=>$(k).addEventListener('change',()=>{if(currentId||$('aircraft').value.trim()||$('finding').value.trim()||photos.length)save()}));
+$('newBtn').onclick=()=>{if(currentId||$('aircraft').value.trim()||$('finding').value.trim()||photos.length)save();fresh()};
+function addText(pdf,text,x,y,maxWidth,fontSize=9){pdf.setFontSize(fontSize);let lines=pdf.splitTextToSize(String(text||'—'),maxWidth);pdf.text(lines,x,y);return lines.length*4.4}
+function imageFormat(data){return data.startsWith('data:image/png')?'PNG':'JPEG'}
+async function makePdf(){if(!save())return;if(!window.jspdf){alert('Para generar PDF necesitas conexión a internet.');return}let d=data(),pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),pageH=297,margin=14,y=15;
+const header=()=>{pdf.setFillColor(16,36,58);pdf.rect(0,0,210,34,'F');pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(15);pdf.text('SEMAN',margin,14);pdf.setFontSize(12);pdf.text('REPORTE DE DISCREPANCIAS – GERENCIA DE CALIDAD',105,23,{align:'center'});pdf.setFontSize(8);pdf.text('REPORT QUALITY APP',196,14,{align:'right'});pdf.setTextColor(25,40,55);y=43};
+const page=()=>{pdf.addPage();header()};
+const label=(t,v)=>{if(!v)return;if(y>pageH-24)page();pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.setTextColor(16,36,58);pdf.text(t.toUpperCase(),margin,y);y+=4.5;pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(35,45,55);let h=addText(pdf,v,margin,y,182,9);y+=h+4};
+header();pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.text('N.º '+(d.number||'—'),margin,y);pdf.text('Fecha: '+(d.date||'—'),196,y,{align:'right'});y+=10;
+[['Aeronave / matrícula',d.aircraft],['Zona / estación (STA)',d.zone],['Sistema / componente',d.system],['Referencia técnica',d.reference],['Ubicación específica',d.location],['Hallazgo / condición observada',d.finding],['Acción recomendada / evaluación',d.action],['Inspector / técnico',d.inspector],['Área / especialidad',d.area],['Observaciones',d.notes]].forEach(([t,v])=>label(t,v));
+if(d.photos&&d.photos.length){if(y>250)page();pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.setTextColor(16,36,58);pdf.text('REGISTRO FOTOGRÁFICO',margin,y);y+=8;
+for(let i=0;i<d.photos.length;i++){let src=d.photos[i],img=new Image();img.src=src;await new Promise(res=>{img.onload=res;img.onerror=res});let boxW=83,boxH=57;if(y+boxH+4>pageH-15)page();pdf.setDrawColor(210,218,225);pdf.roundedRect(margin,y,boxW,boxH,2,2);try{let ratio=Math.min((boxW-4)/img.width,(boxH-4)/img.height),w=img.width*ratio,h=img.height*ratio;pdf.addImage(src,imageFormat(src),margin+2+(boxW-4-w)/2,y+2+(boxH-4-h)/2,w,h)}catch(e){}pdf.setFont('helvetica','bold');pdf.setFontSize(8);pdf.text('FOTOGRAFÍA '+(i+1),margin+boxW+7,y+7);pdf.setFont('helvetica','normal');pdf.setFontSize(8);pdf.text(pdf.splitTextToSize(d.location||'Detalle de la discrepancia',95),margin+boxW+7,y+13);y+=boxH+7}}
+pdf.setFontSize(7);pdf.setTextColor(110,120,130);pdf.text('Documento generado con REPORT QUALITY APP. Verificar referencias y aprobaciones conforme a los procedimientos aplicables.',105,290,{align:'center'});latestPdf=new File([pdf.output('blob')],(d.number||'reporte')+'.pdf',{type:'application/pdf'});pdf.save(latestPdf.name);$('saveStatus').textContent='PDF generado'}
 $('pdfBtn').onclick=makePdf;
-$('shareBtn').onclick=async()=>{if(!window.latestPdf){alert('Primero genera el PDF.');return}if(navigator.share&&navigator.canShare&&navigator.canShare({files:[window.latestPdf]})){try{await navigator.share({files:[window.latestPdf],title:'Reporte de discrepancia'})}catch(e){}}else{alert('Tu navegador no permite compartir archivos directamente. Después de generar el PDF, compártelo desde la carpeta de descargas.')}};
-try{reports=JSON.parse(localStorage.getItem('rqa-reports')||'[]')}catch(e){reports=[]}renderList();clearForm();
+$('shareBtn').onclick=async()=>{if(!latestPdf){alert('Primero pulsa Generar PDF.');return}if(navigator.share&&navigator.canShare&&navigator.canShare({files:[latestPdf]})){try{await navigator.share({files:[latestPdf],title:'Reporte de discrepancias'})}catch(e){}}else{alert('Comparte el PDF desde la carpeta de descargas. En Android puedes elegir WhatsApp en el menú Compartir.')}};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+try{reports=JSON.parse(localStorage.getItem('rqa-reports')||'[]')}catch(e){reports=[]}renderList();fresh();
 </script></body></html>
