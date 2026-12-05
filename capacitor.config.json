@@ -1,0 +1,8 @@
+{
+  "appId": "com.seman.qualityreport",
+  "appName": "Quality Report",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
