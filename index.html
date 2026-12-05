@@ -22,7 +22,8 @@ input,textarea{width:100%;font:16px Arial;padding:14px;border:1px solid #cbd5df;
 <div class="counter" id="counter">Reporte 1 de 1</div><div class="status" id="status">Los reportes se guardan en este dispositivo.</div>
 </section></main>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script><script>
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}\nconst $=id=>document.getElementById(id),KEY='quality-report-simple-v2';let reports=[],index=0,photo='',lastPdf=null;
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+const $=id=>document.getElementById(id),KEY='quality-report-simple-v2';let reports=[],index=0,photo='',lastPdf=null;
 function msg(t){$('status').textContent=t}function persist(){try{localStorage.setItem(KEY,JSON.stringify(reports))}catch(e){msg('Memoria llena. Reduce el tamaño de las fotografías.')}}
 function saveCurrent(){if(!reports[index])reports[index]={};reports[index]={...reports[index],photo,description:$('description').value.trim(),author:$('author').value.trim(),date:reports[index].date||new Date().toLocaleDateString('es-PE')};persist();$('counter').textContent='Reporte '+(index+1)+' de '+reports.length;lastPdf=null}
 function show(){let r=reports[index]||{};photo=r.photo||'';$('description').value=r.description||'';$('author').value=r.author||'';$('photoBox').innerHTML=photo?'<img alt="Fotografía del reporte" src="'+photo+'">':'<span class="placeholder">📷<br><br>Tomar o seleccionar foto</span>';$('counter').textContent='Reporte '+(index+1)+' de '+Math.max(reports.length,1);lastPdf=null}
