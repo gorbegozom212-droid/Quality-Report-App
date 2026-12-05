@@ -2,21 +2,27 @@
 
 Aplicación web móvil para registrar discrepancias aeronáuticas y generar reportes en PDF.
 
-## Primera versión
-- Registro de identificación de aeronave, zona/STA, sistema, referencia técnica y ubicación.
-- Descripción del hallazgo y acción/evaluación.
+## Funciones incluidas
+- Registro de aeronave/matrícula, fecha, zona/STA, sistema, referencia técnica y ubicación.
+- Descripción del hallazgo y acción recomendada/evaluación.
 - Dictado por voz en español cuando el navegador lo soporta.
-- Adjuntar varias fotografías.
-- Guardado local en el dispositivo mediante almacenamiento del navegador.
-- Listado de reportes guardados y exportación a PDF.
-- Diseño adaptable a teléfonos.
+- Adjuntar varias fotografías e incorporarlas al PDF.
+- Guardado local de reportes en el navegador del dispositivo.
+- Apertura de reportes guardados y generación de PDF.
+- Interfaz adaptable a teléfonos y opción de instalación como aplicación web (PWA).
 
-## Publicación
-Para publicar con GitHub Pages:
-1. Abra **Settings** del repositorio.
-2. Entre a **Pages**.
-3. En **Build and deployment**, seleccione **Deploy from a branch**.
-4. Seleccione la rama **main** y la carpeta **/(root)**.
-5. Pulse **Save** y espere a que GitHub publique el sitio.
+## Publicar en Cloudflare Workers
+Este repositorio ya incluye `wrangler.jsonc`, `src/index.js` y los archivos web dentro de `public/`.
 
-La generación de PDF usa jsPDF desde CDN, por lo que requiere conexión a internet. El guardado de reportes es local al navegador/dispositivo en esta primera versión; todavía no sincroniza registros entre dispositivos ni dispone de un backend central.
+1. En Cloudflare, abre **Workers & Pages** y crea una aplicación desde **Import a repository** (o conecta este repositorio en la configuración de Builds de un Worker).
+2. Selecciona el repositorio `gorbegozom212-droid/Quality-Report-App` y la rama `main`.
+3. Usa la raíz del repositorio como directorio raíz.
+4. Configura el comando de despliegue como `npx wrangler deploy`. No se necesita un comando de compilación.
+5. Confirma el despliegue. Wrangler leerá `wrangler.jsonc` y publicará los archivos de `public/` como assets del Worker.
+
+El nombre configurado del Worker es `quality-report-app`. La dirección pública final la asigna Cloudflare según el subdominio de la cuenta.
+
+## Limitaciones de esta versión
+- Los reportes y fotografías se guardan localmente en el navegador/dispositivo; no se sincronizan entre teléfonos o usuarios ni existe todavía una base de datos central.
+- La generación de PDF usa jsPDF desde CDN y requiere conexión a internet.
+- El dictado depende de que el navegador admita reconocimiento de voz y de que se conceda permiso al micrófono.
