@@ -29,6 +29,15 @@ jobs:
         run: npx cap add android
       - name: Sync web app
         run: npx cap sync android
+      - name: Add Maven Central mirror
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('android/build.gradle')
+          s = p.read_text()
+          s = s.replace('mavenCentral()', "maven { url 'https://maven-central.storage-download.googleapis.com/maven2' }\\n        mavenCentral()")
+          p.write_text(s)
+          PY
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
