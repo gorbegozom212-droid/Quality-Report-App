@@ -44,11 +44,18 @@ jobs:
           cp public/index.html public/manifest.json public/sw.js public/icon.svg www/
           npx esbuild public/app.js --bundle --outfile=www/app.bundle.js --target=chrome120
           cp node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs www/
+          # Fail the build if an obsolete browser-only bundle was copied.
+          test $(wc -c < www/app.bundle.js) -gt 100000
+          grep -q 'SpeechRecognition' www/app.bundle.js
+          test -s www/pdf.worker.mjs
 
       - name: Generate Android project
         run: |
           npx cap add android
           npx cap sync android
+          # Confirm Android packaged the newly generated native web bundle.
+          cmp www/app.bundle.js android/app/src/main/assets/public/app.bundle.js
+          test -s android/app/src/main/assets/public/pdf.worker.mjs
           python -c "from pathlib import Path; p=Path('android/app/src/main/AndroidManifest.xml'); s=p.read_text(); p.write_text(s if 'android.permission.RECORD_AUDIO' in s else s.replace('</manifest>', '<uses-permission android:name=\"android.permission.RECORD_AUDIO\" /></manifest>'))"
 
       - name: Build debug APK
