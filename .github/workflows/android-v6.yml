@@ -25,6 +25,22 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
+      - name: Validate app JavaScript and required features
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path('public/index.html').read_text()
+          scripts = re.findall(r'<script>([\\s\\S]*?)</script>', html)
+          assert scripts, 'No inline application script found'
+          Path('/tmp/quality-report-app.js').write_text(scripts[-1])
+          required = ['id="aircraft"', 'id="hangar"', 'id="previewBtn"', 'Fecha y hora:', 'i%3===0', 'SpeechRecognition']
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit('Missing required app features: ' + ', '.join(missing))
+          print('Required app features found.')
+          PY
+          node --check /tmp/quality-report-app.js
       - name: Add Android platform
         run: npx cap add android
       - name: Sync web app
