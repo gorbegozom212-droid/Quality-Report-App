@@ -5,6 +5,7 @@ on:
   push:
     branches: [ main ]
     paths:
+      - 'public/**'
       - 'index.html'
       - 'manifest.json'
       - 'sw.js'
@@ -47,6 +48,7 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+          python -c "from pathlib import Path; p=Path('android/app/src/main/AndroidManifest.xml'); s=p.read_text(); p.write_text(s if 'android.permission.RECORD_AUDIO' in s else s.replace('</manifest>', '<uses-permission android:name=\"android.permission.RECORD_AUDIO\" /></manifest>'))"
 
       - name: Build debug APK
         run: |
@@ -54,9 +56,14 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Name APK with Peru build time
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/Quality-Report-$(TZ=America/Lima date +%Y%m%d-%H%M).apk"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Quality-Report-App-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: dist/*.apk
           if-no-files-found: error
