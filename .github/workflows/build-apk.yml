@@ -40,12 +40,13 @@ jobs:
 
       - name: Prepare app web files and bundle native plugins
         run: |
-          npx esbuild public/app.js --bundle --outfile=public/app.bundle.js --target=chrome120
-          cp node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs public/
+          mkdir -p www
+          cp public/index.html public/manifest.json public/sw.js public/icon.svg www/
+          npx esbuild public/app.js --bundle --outfile=www/app.bundle.js --target=chrome120
+          cp node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs www/
 
       - name: Generate Android project
         run: |
-          rm -f capacitor.config.json
           npx cap add android
           npx cap sync android
           python -c "from pathlib import Path; p=Path('android/app/src/main/AndroidManifest.xml'); s=p.read_text(); p.write_text(s if 'android.permission.RECORD_AUDIO' in s else s.replace('</manifest>', '<uses-permission android:name=\"android.permission.RECORD_AUDIO\" /></manifest>'))"
