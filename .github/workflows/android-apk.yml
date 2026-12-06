@@ -2,13 +2,6 @@ name: Build Android APK
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'public/**'
-      - 'package.json'
-      - 'capacitor.config.ts'
-      - '.github/workflows/android-apk.yml'
-    branches: [main]
 
 permissions:
   contents: read
@@ -30,6 +23,7 @@ jobs:
       - name: Bundle app and sync web assets
         run: |
           npx esbuild public/app.js --bundle --outfile=public/app.bundle.js
+          cp node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs public/
           npx cap sync android
       - name: Add Maven Central mirror
         run: |
