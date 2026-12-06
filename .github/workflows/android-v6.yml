@@ -1,0 +1,52 @@
+name: Build Quality Report Android V6
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [quality-report-v6]
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Unpack V6 project
+        run: |
+          base64 --decode quality_v6_source.zip.b64 > /tmp/quality_v6.zip
+          unzip -q /tmp/quality_v6.zip
+      - name: Install dependencies
+        working-directory: quality_v6
+        run: npm install
+      - name: Static checks
+        working-directory: quality_v6
+        run: npm run build
+      - name: Generate Android project
+        working-directory: quality_v6
+        run: |
+          npx cap add android
+          npx cap sync android
+      - name: Build debug APK
+        working-directory: quality_v6/android
+        run: ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Quality-Report-Android-V6
+          path: quality_v6/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
