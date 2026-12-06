@@ -37,10 +37,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Prepare app web files
+      - name: Prepare app web files and bundle native plugins
         run: |
           mkdir -p www
-          cp index.html manifest.json sw.js icon.svg www/
+          cp public/index.html public/manifest.json public/sw.js public/icon.svg www/
+          npx esbuild public/app.js --bundle --outfile=www/app.bundle.js
 
       - name: Generate Android project
         run: |
