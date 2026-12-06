@@ -31,7 +31,7 @@ jobs:
           import re
           from pathlib import Path
           html = Path('public/index.html').read_text()
-          scripts = re.findall(r'<script>([\\s\\S]*?)</script>', html)
+          scripts = re.findall(r'<script>(.*?)</script>', html, flags=re.S)
           assert scripts, 'No inline application script found'
           Path('/tmp/quality-report-app.js').write_text(scripts[-1])
           required = ['id="aircraft"', 'id="hangar"', 'id="previewBtn"', 'Fecha y hora:', 'i%3===0', 'SpeechRecognition']
