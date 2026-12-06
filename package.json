@@ -8,10 +8,14 @@
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
-    "@capacitor/core": "^7.4.3"
+    "@capacitor/core": "^7.4.3",
+    "@capacitor-community/speech-recognition": "^7.0.1",
+    "@capacitor/share": "^7.0.2",
+    "@capacitor/filesystem": "^7.1.4"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "esbuild": "^0.25.12"
   }
 }
