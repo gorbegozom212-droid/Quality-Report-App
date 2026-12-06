@@ -1,16 +1,16 @@
 {
-  "name": "REPORT QUALITY APP",
-  "short_name": "Quality Report",
-  "description": "Registro de reportes de discrepancias aeronáuticas",
-  "lang": "es",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f2f5f8",
-  "theme_color": "#10243a",
-  "icons": [
-    {"src": "icon.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any"},
-    {"src": "icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable"}
+  "name":"REPORT QUALITY APP",
+  "short_name":"Quality Report",
+  "description":"Registro de reportes de discrepancias aeronáuticas",
+  "lang":"es",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"portrait",
+  "background_color":"#f2f5f8",
+  "theme_color":"#102b46",
+  "icons":[
+    {"src":"icon.svg","sizes":"192x192","type":"image/svg+xml","purpose":"any"},
+    {"src":"icon.svg","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}
   ]
 }
