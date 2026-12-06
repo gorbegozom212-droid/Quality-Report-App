@@ -6,6 +6,7 @@ on:
     paths:
       - 'public/**'
       - 'package.json'
+      - 'capacitor.config.json'
       - 'capacitor.config.ts'
       - '.github/workflows/android-v6.yml'
     branches: [quality-report-v6]
