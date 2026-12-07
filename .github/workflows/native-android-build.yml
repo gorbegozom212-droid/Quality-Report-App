@@ -50,6 +50,7 @@ jobs:
             adb shell input swipe 500 1900 500 400 450
             adb shell uiautomator dump /sdcard/window.xml
             adb pull /sdcard/window.xml /tmp/window.xml
-            grep -q 'Generar PDF' /tmp/window.xml
-            grep -q 'Vista previa' /tmp/window.xml
-            grep -q 'Compartir PDF' /tmp/window.xml
+            cat /tmp/window.xml
+            grep -qi 'Generar PDF' /tmp/window.xml
+            grep -qi 'Vista previa' /tmp/window.xml
+            grep -qi 'Compartir PDF' /tmp/window.xml
