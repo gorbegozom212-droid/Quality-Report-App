@@ -51,6 +51,9 @@ jobs:
 
       - name: Generate Android project
         run: |
+          # Use one authoritative Capacitor config and the freshly bundled assets.
+          rm -f capacitor.config.ts capacitor.config.js
+          node -e "const fs=require('fs'); const p='capacitor.config.json'; const c=JSON.parse(fs.readFileSync(p,'utf8')); c.webDir='www'; fs.writeFileSync(p,JSON.stringify(c,null,2));"
           npx cap add android
           npx cap sync android
           # Confirm Android packaged the newly generated native web bundle.
