@@ -45,3 +45,9 @@ jobs:
             adb shell uiautomator dump /sdcard/window.xml
             adb pull /sdcard/window.xml /tmp/window.xml
             grep -q 'QUALITY REPORT' /tmp/window.xml
+            adb shell input swipe 200 650 200 200 300
+            adb shell uiautomator dump /sdcard/window.xml
+            adb pull /sdcard/window.xml /tmp/window.xml
+            grep -q 'Generar PDF' /tmp/window.xml
+            grep -q 'Vista previa' /tmp/window.xml
+            grep -q 'Compartir PDF' /tmp/window.xml
