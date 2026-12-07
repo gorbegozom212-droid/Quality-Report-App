@@ -47,6 +47,9 @@ jobs:
             adb shell uiautomator dump /sdcard/window.xml
             adb pull /sdcard/window.xml /tmp/window.xml
             grep -q 'QUALITY REPORT' /tmp/window.xml
+            grep -qi 'Adjuntar fotografía' /tmp/window.xml
+            grep -qi 'Tomar fotografía' /tmp/window.xml
+            adb shell am resolve-activity -a android.intent.action.OPEN_DOCUMENT -c android.intent.category.OPENABLE -t 'image/*' | grep -q 'name='
             adb shell input swipe 500 1900 500 400 450
             adb shell uiautomator dump /sdcard/window.xml
             adb pull /sdcard/window.xml /tmp/window.xml
