@@ -40,12 +40,14 @@ jobs:
           disable-animations: true
           script: |
             adb install -r native-android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell wm size 1080x2400
+            adb shell wm density 320
             adb shell am start -W -n pe.qualityreport.app/.MainActivity
             adb shell pidof pe.qualityreport.app
             adb shell uiautomator dump /sdcard/window.xml
             adb pull /sdcard/window.xml /tmp/window.xml
             grep -q 'QUALITY REPORT' /tmp/window.xml
-            adb shell input swipe 200 650 200 200 300
+            adb shell input swipe 500 1900 500 400 450
             adb shell uiautomator dump /sdcard/window.xml
             adb pull /sdcard/window.xml /tmp/window.xml
             grep -q 'Generar PDF' /tmp/window.xml
