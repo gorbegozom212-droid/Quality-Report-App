@@ -37,8 +37,8 @@ public class MainActivity extends Activity {
  for(int start=0;start<valid.size();start+=3){android.graphics.pdf.PdfDocument.Page page=doc.startPage(new android.graphics.pdf.PdfDocument.PageInfo.Builder(595,842,start/3+1).create());Canvas cv=page.getCanvas();
  p.setColor(0xff174478);p.setTextSize(18);cv.drawText("SEMAN | Gerencia de Calidad",24,30,p);p.setColor(Color.BLACK);p.setTextSize(11);cv.drawText("Aeronave: "+aircraft.getText()+"   Hangar: "+hangar.getText(),24,50,p);cv.drawText("Inspector: "+inspector.getText(),24,66,p);
  for(int j=0;j<3&&start+j<valid.size();j++){int i=valid.get(start+j),y=80+j*246;p.setColor(Color.LTGRAY);cv.drawLine(24,y,571,y,p);p.setColor(Color.BLACK);p.setTextSize(11);cv.drawText("Reporte "+(i+1)+" | "+dates.get(i),24,y+16,p);
- Bitmap b=photos.get(i);if(b!=null){float scale=Math.min(245f/b.getWidth(),210f/b.getHeight());cv.drawBitmap(b,null,new RectF(24,y+25,24+b.getWidth()*scale,y+25+b.getHeight()*scale),p);}
- android.text.TextPaint tp=new android.text.TextPaint(3);tp.setTextSize(11);android.text.StaticLayout layout=android.text.StaticLayout.Builder.obtain(reports.get(i),0,reports.get(i).length(),tp,285).build();if(layout.getHeight()>210)throw new IllegalArgumentException("Reporte "+(i+1)+" demasiado largo para el formato");cv.save();cv.translate(280,y+25);layout.draw(cv);cv.restore();}
+ Bitmap b=photos.get(i);if(b!=null){float scale=Math.min(325f/b.getWidth(),216f/b.getHeight());cv.drawBitmap(b,null,new RectF(24,y+25,24+b.getWidth()*scale,y+25+b.getHeight()*scale),p);}
+ android.text.TextPaint tp=new android.text.TextPaint(3);tp.setTextSize(11);android.text.StaticLayout layout=android.text.StaticLayout.Builder.obtain(reports.get(i),0,reports.get(i).length(),tp,212).build();if(layout.getHeight()>216)throw new IllegalArgumentException("Reporte "+(i+1)+" demasiado largo para el formato");cv.save();cv.translate(359,y+25);layout.draw(cv);cv.restore();}
  doc.finishPage(page);}
  java.io.File f=new java.io.File(exchangeDir(),"QualityReport.pdf");try(java.io.FileOutputStream out=new java.io.FileOutputStream(f)){doc.writeTo(out);}return f;
  }finally{doc.close();}
