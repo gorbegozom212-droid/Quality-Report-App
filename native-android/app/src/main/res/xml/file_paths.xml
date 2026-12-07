@@ -1,1 +1,1 @@
-<paths xmlns:android="http://schemas.android.com/apk/res/android"><cache-path name="reports" path="QualityReport.pdf"/><cache-path name="capture" path="capture.jpg"/></paths>
+<paths xmlns:android="http://schemas.android.com/apk/res/android"><cache-path name="exchange" path="exchange/"/></paths>
