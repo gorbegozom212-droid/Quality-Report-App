@@ -11,12 +11,35 @@ const $=id=>document.getElementById(id),KEY='quality-report-simple-v2';let repor
 function msg(t){$('status').textContent=t}function persist(){try{localStorage.setItem(KEY,JSON.stringify(reports))}catch(e){msg('Memoria llena. Reduce el tamaño de las fotografías.')}}
 function nowStamp(){return new Date().toISOString()}function stampText(r){if(!r.createdAt)return (r.date||'')+' (hora no registrada)';let d=new Date(r.createdAt);return d.toLocaleDateString('es-PE')+' '+d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})}
 function saveCurrent(){if(!reports[index])reports[index]={createdAt:nowStamp()};reports[index]={...reports[index],createdAt:reports[index].createdAt||nowStamp(),photo,aircraft:$('aircraft').value.trim(),hangar:$('hangar').value.trim(),description:$('description').value.trim(),author:$('author').value.trim(),date:reports[index].date||new Date().toLocaleDateString('es-PE')};persist();$('counter').textContent='Reporte '+(index+1)+' de '+reports.length;lastPdf=null}
-function show(){let r=reports[index]||{};photo=r.photo||'';$('aircraft').value=r.aircraft||'';$('hangar').value=r.hangar||'';$('description').value=r.description||'';$('author').value=r.author||'';$('photoBox').innerHTML=photo?'<img alt="Fotografía del reporte" src="'+photo+'">':'<span class="placeholder">📷<br><br>Tomar o seleccionar foto</span>';$('counter').textContent='Reporte '+(index+1)+' de '+Math.max(reports.length,1);lastPdf=null}
+function show(){if($('aiPanel')){$('aiPanel').hidden=true;aiRequestId++;}let r=reports[index]||{};photo=r.photo||'';$('aircraft').value=r.aircraft||'';$('hangar').value=r.hangar||'';$('description').value=r.description||'';$('author').value=r.author||'';$('photoBox').innerHTML=photo?'<img alt="Fotografía del reporte" src="'+photo+'">':'<span class="placeholder">📷<br><br>Tomar o seleccionar foto</span>';$('counter').textContent='Reporte '+(index+1)+' de '+Math.max(reports.length,1);lastPdf=null}
 function fresh(){saveCurrent();reports.push({photo:'',aircraft:$('aircraft').value,hangar:$('hangar').value,description:'',author:$('author').value,date:new Date().toLocaleDateString('es-PE'),createdAt:nowStamp()});index=reports.length-1;show();msg('Nuevo reporte listo.')}
 function compress(file){return new Promise((resolve,reject)=>{let fr=new FileReader();fr.onload=()=>{let im=new Image();im.onload=()=>{let s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.76))};im.onerror=reject;im.src=fr.result};fr.onerror=reject;fr.readAsDataURL(file)})}
 $('photoInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{photo=await compress(f);$('photoBox').innerHTML='<img alt="Fotografía del reporte" src="'+photo+'">';saveCurrent();msg('Fotografía agregada.')}catch(err){msg('No se pudo cargar la fotografía.')}e.target.value=''};
 $('aircraft').oninput=saveCurrent;$('hangar').oninput=saveCurrent;$('description').oninput=saveCurrent;$('author').oninput=saveCurrent;
 $('dictate').onclick=async()=>{try{if(Capacitor.isNativePlatform()){let p=await SpeechRecognition.checkPermissions();if(p.speechRecognition!=='granted')p=await SpeechRecognition.requestPermissions();if(p.speechRecognition && p.speechRecognition!=='granted'){msg('Debes permitir el acceso al micrófono para dictar.');return}const a=await SpeechRecognition.available();if(!a.available){msg('El servicio de reconocimiento de voz no está disponible en este dispositivo.');return}msg('Escuchando… habla ahora.');const out=await SpeechRecognition.start({language:'es-PE',maxResults:1,partialResults:false,popup:true});const spoken=(out.matches||[])[0];if(spoken){$('description').value+=($('description').value.trim()?' ':'')+spoken;saveCurrent();msg('Dictado agregado. Puedes corregirlo con el teclado.')}else msg('No se reconoció voz. Inténtalo nuevamente.');return}let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){msg('Dictado no disponible en este navegador. Usa el micrófono del teclado o instala la versión Android actualizada.');return}let rec=new SR();rec.lang='es-PE';rec.interimResults=false;rec.onstart=()=>msg('Escuchando…');rec.onresult=e=>{$('description').value+=($('description').value?' ':'')+e.results[0][0].transcript;saveCurrent();msg('Dictado listo. Puedes corregirlo con el teclado.')};rec.onerror=e=>msg('Error de dictado: '+(e.error||'revisa el permiso del micrófono'));rec.start()}catch(e){msg('Error de micrófono: '+(e.message||String(e)));$('description').focus()}};
+
+let aiRequestId=0;
+$('aiImprove').onclick=async()=>{
+  saveCurrent();
+  const description=$('description').value.trim();
+  if(!description&&!photo){msg('Escribe una observación o adjunta una fotografía.');return}
+  const requestId=++aiRequestId;
+  $('aiImprove').disabled=true;
+  msg('Analizando texto y fotografía con IA…');
+  try{
+    const response=await fetch('/api/improve-report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({description,image:photo||null})});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'Servicio no disponible');
+    if(requestId!==aiRequestId)return;
+    $('aiSuggestion').value=data.suggestion||'';
+    $('aiPanel').hidden=false;
+    msg('Sugerencia lista. Revisa y acepta solo si corresponde al hallazgo.');
+  }catch(error){msg('No se pudo mejorar con IA: '+error.message)}
+  finally{$('aiImprove').disabled=false}
+};
+$('aiAccept').onclick=()=>{if(!$('aiSuggestion').value.trim())return;$('description').value=$('aiSuggestion').value.trim();$('aiPanel').hidden=true;saveCurrent();msg('Redacción aprobada y guardada.')};
+$('aiReject').onclick=()=>{$('aiPanel').hidden=true;msg('Sugerencia descartada; texto original conservado.')};
+
 $('new').onclick=fresh;$('prev').onclick=()=>{saveCurrent();if(index>0){index--;show();msg('Reporte anterior.')}};$('next').onclick=()=>{saveCurrent();if(index<reports.length-1){index++;show();msg('Siguiente reporte.')}};
 $('pdfBtn').onclick=async()=>{saveCurrent();let list=reports.filter(r=>r.photo||r.aircraft||r.hangar||r.description||r.author);if(!list.length){msg('Agrega una fotografía o descripción.');return}let pdf=new jsPDF({unit:'mm',format:'a4'}),m=12,w=186,h=83,g=7,top=20;
 for(let i=0;i<list.length;i++){if(i&&i%3===0)pdf.addPage();let slot=i%3,y=top+slot*(h+g),r=list[i];if(slot===0){pdf.setFillColor(16,43,70);pdf.rect(0,0,210,13,'F');pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.text('SEMAN  |  QUALITY REPORT APP',m,9);pdf.setTextColor(25,40,55)}
