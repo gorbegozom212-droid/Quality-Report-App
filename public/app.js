@@ -19,27 +19,40 @@ $('aircraft').oninput=saveCurrent;$('hangar').oninput=saveCurrent;$('description
 $('dictate').onclick=async()=>{try{if(Capacitor.isNativePlatform()){let p=await SpeechRecognition.checkPermissions();if(p.speechRecognition!=='granted')p=await SpeechRecognition.requestPermissions();if(p.speechRecognition && p.speechRecognition!=='granted'){msg('Debes permitir el acceso al micrófono para dictar.');return}const a=await SpeechRecognition.available();if(!a.available){msg('El servicio de reconocimiento de voz no está disponible en este dispositivo.');return}msg('Escuchando… habla ahora.');const out=await SpeechRecognition.start({language:'es-PE',maxResults:1,partialResults:false,popup:true});const spoken=(out.matches||[])[0];if(spoken){$('description').value+=($('description').value.trim()?' ':'')+spoken;saveCurrent();msg('Dictado agregado. Puedes corregirlo con el teclado.')}else msg('No se reconoció voz. Inténtalo nuevamente.');return}let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){msg('Dictado no disponible en este navegador. Usa el micrófono del teclado o instala la versión Android actualizada.');return}let rec=new SR();rec.lang='es-PE';rec.interimResults=false;rec.onstart=()=>msg('Escuchando…');rec.onresult=e=>{$('description').value+=($('description').value?' ':'')+e.results[0][0].transcript;saveCurrent();msg('Dictado listo. Puedes corregirlo con el teclado.')};rec.onerror=e=>msg('Error de dictado: '+(e.error||'revisa el permiso del micrófono'));rec.start()}catch(e){msg('Error de micrófono: '+(e.message||String(e)));$('description').focus()}};
 
 let aiRequestId=0;
+const aiStatus=document.createElement('div');
+aiStatus.setAttribute('role','status');aiStatus.setAttribute('aria-live','polite');
+aiStatus.style.cssText='margin:8px 0;font-size:14px;white-space:pre-wrap';
+$('aiImprove').after(aiStatus);
+function aiMsg(t){aiStatus.textContent=t;msg(t)}
 $('aiImprove').onclick=async()=>{
   saveCurrent();
-  const description=$('description').value.trim();
-  if(!description&&!photo){msg('Escribe una observación o adjunta una fotografía.');return}
+  const description=$('description').value.trim(), originalPhoto=photo;
+  if(!description&&!photo){aiMsg('Escribe una observación o adjunta una fotografía.');return}
   const requestId=++aiRequestId;
   $('aiImprove').disabled=true;
-  msg('Analizando texto y fotografía con IA…');
+  $('aiImprove').textContent='Mejorando reporte…';
+  $('aiPanel').hidden=true;
+  aiMsg('Conectando con el servicio de IA…');
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),45000);
   try{
-    const response=await fetch(Capacitor.isNativePlatform()?'https://quality-report-app.gorbegozom212.workers.dev/api/improve-report':'/api/improve-report',{signal:AbortSignal.timeout(45000),method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({description,image:photo||null})});
-    const data=await response.json().catch(()=>{throw new Error('El servidor no devolvió una respuesta de IA válida (HTTP '+response.status+').')});
-    if(!response.ok)throw new Error(data.error||'Servicio no disponible');
-    if(requestId!==aiRequestId)return;
-    if(!data.suggestion?.trim())throw new Error('El servidor no devolvió una sugerencia.');
-    $('aiSuggestion').value=data.suggestion||'';
+    const endpoint=Capacitor.isNativePlatform()?'https://quality-report-app.gorbegozom212.workers.dev/api/improve-report':'/api/improve-report';
+    const response=await fetch(endpoint,{signal:controller.signal,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({description,image:originalPhoto||null})});
+    const data=await response.json().catch(()=>{throw new Error('Respuesta no válida del servidor (HTTP '+response.status+').')});
+    if(!response.ok)throw new Error(data.error||'Servicio no disponible (HTTP '+response.status+').');
+    if(requestId!==aiRequestId||description!==$('description').value.trim()||originalPhoto!==photo)return;
+    if(typeof data.suggestion!=='string'||!data.suggestion.trim())throw new Error('El servidor no devolvió una sugerencia.');
+    $('aiSuggestion').value=data.suggestion.trim();
     $('aiPanel').hidden=false;
-    msg('Sugerencia lista. Revisa y acepta solo si corresponde al hallazgo.');
-  }catch(error){msg('No se pudo mejorar con IA: '+error.message)}
-  finally{$('aiImprove').disabled=false}
+    aiMsg('Sugerencia lista. Revisa y acepta si corresponde al hallazgo.');
+    $('aiPanel').scrollIntoView({block:'nearest',behavior:'smooth'});
+  }catch(error){if(requestId===aiRequestId)aiMsg('No se pudo mejorar con IA: '+(error.name==='AbortError'?'Tiempo de espera agotado. Intenta nuevamente.':error.message)+' El texto original se conserva.')}
+  finally{clearTimeout(timeout);$('aiImprove').disabled=false;$('aiImprove').textContent='✨ Mejorar con IA (texto y fotografía)'}
 };
-$('aiAccept').onclick=()=>{if(!$('aiSuggestion').value.trim())return;$('description').value=$('aiSuggestion').value.trim();$('aiPanel').hidden=true;saveCurrent();msg('Redacción aprobada y guardada.')};
-$('aiReject').onclick=()=>{$('aiPanel').hidden=true;msg('Sugerencia descartada; texto original conservado.')};
+$('aiAccept').onclick=()=>{if(!$('aiSuggestion').value.trim())return;$('description').value=$('aiSuggestion').value.trim();$('aiPanel').hidden=true;saveCurrent();aiMsg('Redacción aprobada y guardada.')};
+$('aiReject').onclick=()=>{$('aiPanel').hidden=true;aiMsg('Sugerencia descartada; texto original conservado.')};
+$('description').addEventListener('input',()=>{$('aiPanel').hidden=true;aiRequestId++;aiStatus.textContent='';});
+$('photoInput').addEventListener('change',()=>{$('aiPanel').hidden=true;aiRequestId++;aiStatus.textContent='';});
 
 $('new').onclick=fresh;$('prev').onclick=()=>{saveCurrent();if(index>0){index--;show();msg('Reporte anterior.')}};$('next').onclick=()=>{saveCurrent();if(index<reports.length-1){index++;show();msg('Siguiente reporte.')}};
 $('pdfBtn').onclick=async()=>{saveCurrent();let list=reports.filter(r=>r.photo||r.description?.trim());if(!list.length){msg('Agrega una fotografía o descripción.');return}let pdf=new jsPDF({unit:'mm',format:'a4'}),m=12,w=186,h=83,g=7,top=20;
