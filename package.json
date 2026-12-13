@@ -4,7 +4,9 @@
   "private": true,
   "description": "QUALITY REPORT APP - SEMAN SAC",
   "scripts": {
-    "android:sync": "cap sync android"
+    "android:sync": "cap sync android",
+    "build:web": "esbuild public/app.js --bundle --format=iife --platform=browser --target=es2022 --outfile=public/app.bundle.js",
+    "build:android": "npm run build:web && node scripts/copy-web.mjs && npx cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
