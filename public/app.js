@@ -27,10 +27,11 @@ $('aiImprove').onclick=async()=>{
   $('aiImprove').disabled=true;
   msg('Analizando texto y fotografía con IA…');
   try{
-    const response=await fetch('/api/improve-report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({description,image:photo||null})});
-    const data=await response.json();
+    const response=await fetch(Capacitor.isNativePlatform()?'https://quality-report-app.gorbegozom212.workers.dev/api/improve-report':'/api/improve-report',{signal:AbortSignal.timeout(45000),method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({description,image:photo||null})});
+    const data=await response.json().catch(()=>{throw new Error('El servidor no devolvió una respuesta de IA válida (HTTP '+response.status+').')});
     if(!response.ok)throw new Error(data.error||'Servicio no disponible');
     if(requestId!==aiRequestId)return;
+    if(!data.suggestion?.trim())throw new Error('El servidor no devolvió una sugerencia.');
     $('aiSuggestion').value=data.suggestion||'';
     $('aiPanel').hidden=false;
     msg('Sugerencia lista. Revisa y acepta solo si corresponde al hallazgo.');
