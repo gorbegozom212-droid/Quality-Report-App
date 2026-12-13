@@ -61,6 +61,25 @@ jobs:
           test -s android/app/src/main/assets/public/pdf.worker.mjs
           python -c "from pathlib import Path; p=Path('android/app/src/main/AndroidManifest.xml'); s=p.read_text(); p.write_text(s if 'android.permission.RECORD_AUDIO' in s else s.replace('</manifest>', '<uses-permission android:name=\"android.permission.RECORD_AUDIO\" /></manifest>'))"
 
+      - name: Install SEMAN launcher icon
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y librsvg2-bin
+          for dir in android/app/src/main/res/mipmap-*; do
+            case "$dir" in
+              *-mdpi) size=48 ;;
+              *-hdpi) size=72 ;;
+              *-xhdpi) size=96 ;;
+              *-xxhdpi) size=144 ;;
+              *-xxxhdpi) size=192 ;;
+              *) continue ;;
+            esac
+            for name in ic_launcher ic_launcher_round; do
+              rsvg-convert -w "$size" -h "$size" public/icon.svg -o "$dir/$name.png"
+            done
+          done
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+
       - name: Build debug APK
         run: |
           cd android
